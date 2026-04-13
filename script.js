@@ -1,6 +1,5 @@
 const startButton = document.getElementById("startExperience");
 const fullscreenButton = document.getElementById("toggleFullscreen");
-const statusText = document.getElementById("statusText");
 const volumeControl = document.getElementById("volumeControl");
 const glowControl = document.getElementById("glowControl");
 const canvas = document.getElementById("aurora");
@@ -70,10 +69,6 @@ function renderAurora() {
   }
 }
 
-function setStatus(message) {
-  statusText.textContent = message;
-}
-
 function sendPlayerCommand(func, args = []) {
   if (!playerFrame || !playerFrame.contentWindow) {
     return;
@@ -118,7 +113,6 @@ function createPlayerFrame() {
     playerStarted = true;
     document.body.classList.add("video-active");
     startButton.textContent = "Фон играет";
-    setStatus("YouTube-фон загружен. Если звук не пошёл сразу, кликни по кнопке ещё раз.");
 
     window.setTimeout(() => {
       sendPlayerCommand("playVideo");
@@ -133,7 +127,6 @@ function createPlayerFrame() {
 function playBackgroundVideo() {
   if (!playerFrame) {
     createPlayerFrame();
-    setStatus("Загружаю YouTube-фон...");
     return;
   }
 
@@ -142,7 +135,6 @@ function playBackgroundVideo() {
   updatePlayerVolume();
   playerStarted = true;
   startButton.textContent = "Фон играет";
-  setStatus("YouTube-фон запущен. Можно оставить страницу на телевизоре и включить полноэкранный режим.");
 }
 
 function startExperience() {
